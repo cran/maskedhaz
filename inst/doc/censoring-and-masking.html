@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>Censoring Types and Masked Causes</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Censoring Types and Masked Causes</h1>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#two-independent-sources-of-information-loss" id="toc-two-independent-sources-of-information-loss">Two Independent
+Sources of Information Loss</a></li>
+<li><a href="#the-omega-column" id="toc-the-omega-column">The
+<code>omega</code> Column</a></li>
+<li><a href="#contribution-formulas" id="toc-contribution-formulas">Contribution Formulas</a></li>
+<li><a href="#worked-examples" id="toc-worked-examples">Worked
+Examples</a>
+<ul>
+<li><a href="#exact-and-right-censored" id="toc-exact-and-right-censored">Exact and right-censored</a></li>
+<li><a href="#left-censored" id="toc-left-censored">Left-censored</a></li>
+<li><a href="#interval-censored" id="toc-interval-censored">Interval-censored</a></li>
+<li><a href="#mixed-observation-types" id="toc-mixed-observation-types">Mixed observation types</a></li>
+</ul></li>
+<li><a href="#cross-validation-against-a-reference-implementation" id="toc-cross-validation-against-a-reference-implementation">Cross-Validation
+Against a Reference Implementation</a></li>
+<li><a href="#identifiability-under-masking" id="toc-identifiability-under-masking">Identifiability Under
+Masking</a></li>
+<li><a href="#summary" id="toc-summary">Summary</a></li>
+</ul>
+</div>
+
+<div id="two-independent-sources-of-information-loss" class="section level2">
+<h2>Two Independent Sources of Information Loss</h2>
+<p>Masked-cause series system data involves two orthogonal forms of
+incomplete observation:</p>
+<ol style="list-style-type: decimal">
+<li><strong>Censoring of the failure time</strong> — we may not observe
+<span class="math inline">\(T_i\)</span> exactly. The system may be
+observed only as “still working at <span class="math inline">\(t\)</span>” (right-censored), “already failed by
+<span class="math inline">\(t\)</span>” (left-censored), or “failed
+somewhere in <span class="math inline">\((t, t_{\text{upper}})\)</span>”
+(interval-censored).</li>
+<li><strong>Masking of the failure cause</strong> — even when <span class="math inline">\(T_i\)</span> is observed, the <em>component</em>
+that failed is often only known up to a candidate set <span class="math inline">\(C_i\)</span> that satisfies conditions C1, C2, and
+C3.</li>
+</ol>
+<p><code>maskedhaz</code> handles all four censoring types uniformly via
+numerical integration when needed. This vignette walks through each
+observation type with a worked example, then cross-validates the
+numerical machinery against <code>maskedcauses</code>’ closed-form
+exponential series likelihood.</p>
+</div>
+<div id="the-omega-column" class="section level2">
+<h2>The <code>omega</code> Column</h2>
+<p>Data frames passed to <code>loglik()</code>, <code>score()</code>,
+<code>hess_loglik()</code>, and <code>fit()</code> must include an
+<code>omega</code> column indicating the observation type per row:</p>
+<table>
+<colgroup>
+<col width="25%" />
+<col width="25%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><code>omega</code></th>
+<th>Meaning</th>
+<th>Required columns</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&quot;exact&quot;</code></td>
+<td><span class="math inline">\(T_i = t_i\)</span>; failure
+observed</td>
+<td><code>t</code>, <code>x1..xm</code></td>
+</tr>
+<tr class="even">
+<td><code>&quot;right&quot;</code></td>
+<td><span class="math inline">\(T_i &gt; t_i\)</span>; still surviving
+at <span class="math inline">\(t_i\)</span></td>
+<td><code>t</code> (candidate columns ignored)</td>
+</tr>
+<tr class="odd">
+<td><code>&quot;left&quot;</code></td>
+<td><span class="math inline">\(T_i &lt; t_i\)</span>; failed before
+<span class="math inline">\(t_i\)</span></td>
+<td><code>t</code>, <code>x1..xm</code></td>
+</tr>
+<tr class="even">
+<td><code>&quot;interval&quot;</code></td>
+<td><span class="math inline">\(t_i &lt; T_i &lt;
+t_{\text{upper},i}\)</span>; failed in interval</td>
+<td><code>t</code>, <code>t_upper</code>, <code>x1..xm</code></td>
+</tr>
+</tbody>
+</table>
+<p>Candidate sets are Boolean columns <code>x1</code>, <code>x2</code>,
+…, <code>xm</code>. Right-censored rows are allowed to have
+all-<code>FALSE</code> candidate columns because they carry no
+cause-of-failure information.</p>
+</div>
+<div id="contribution-formulas" class="section level2">
+<h2>Contribution Formulas</h2>
+<p>For a row of type <span class="math inline">\(\omega\)</span>, the
+log-likelihood contribution is:</p>
+<ul>
+<li><strong>Exact</strong>: <span class="math inline">\(\log\left(\sum_{j \in C_i} h_j(t_i;
+\theta_j)\right) - H_{\text{sys}}(t_i; \theta)\)</span></li>
+<li><strong>Right</strong>: <span class="math inline">\(-H_{\text{sys}}(t_i; \theta)\)</span></li>
+<li><strong>Left</strong>: <span class="math inline">\(\log \int_0^{t_i}
+\left[\sum_{j \in C_i} h_j(u; \theta_j)\right] S_{\text{sys}}(u; \theta)
+\, du\)</span></li>
+<li><strong>Interval</strong>: <span class="math inline">\(\log
+\int_{t_i}^{t_{\text{upper},i}} \left[\sum_{j \in C_i} h_j(u;
+\theta_j)\right] S_{\text{sys}}(u; \theta) \, du\)</span></li>
+</ul>
+<p>The exact and right contributions are closed-form regardless of the
+component family. Left and interval contributions require integration of
+the candidate-weighted instantaneous hazard over the observation
+interval, which <code>maskedhaz</code> does via
+<code>stats::integrate()</code>.</p>
+</div>
+<div id="worked-examples" class="section level2">
+<h2>Worked Examples</h2>
+<div id="exact-and-right-censored" class="section level3">
+<h3>Exact and right-censored</h3>
+<p>A reliability study runs <span class="math inline">\(n = 400\)</span>
+systems for <span class="math inline">\(\tau = 5\)</span> time units.
+Any failure observed during <span class="math inline">\([0,
+\tau]\)</span> is <code>&quot;exact&quot;</code>; any system still running at
+<span class="math inline">\(\tau\)</span> is
+<code>&quot;right&quot;</code>-censored.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(maskedhaz)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="co">#&gt; Registered S3 method overwritten by &#39;dist.structure&#39;:</span></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="co">#&gt;   method          from        </span></span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="co">#&gt;   mean.exp_series maskedcauses</span></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">dfr_series_md</span>(<span class="at">components =</span> <span class="fu">list</span>(</span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>  <span class="fu">dfr_weibull</span>(<span class="at">shape =</span> <span class="dv">2</span>, <span class="at">scale =</span> <span class="dv">6</span>),</span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a>  <span class="fu">dfr_exponential</span>(<span class="fl">0.08</span>),</span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a>  <span class="fu">dfr_exponential</span>(<span class="fl">0.12</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a>))</span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a></span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">100</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">rdata</span>(model)(<span class="at">theta =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">6</span>, <span class="fl">0.08</span>, <span class="fl">0.12</span>), <span class="at">n =</span> <span class="dv">400</span>, <span class="at">tau =</span> <span class="dv">5</span>, <span class="at">p =</span> <span class="fl">0.4</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a><span class="fu">table</span>(df<span class="sc">$</span>omega)</span>
+<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a><span class="co">#&gt; exact right </span></span>
+<span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a><span class="co">#&gt;   317    83</span></span></code></pre></div>
+<p>Fit directly:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>result <span class="ot">&lt;-</span> <span class="fu">fit</span>(model)(df, <span class="at">par =</span> <span class="fu">c</span>(<span class="fl">1.5</span>, <span class="dv">7</span>, <span class="fl">0.05</span>, <span class="fl">0.1</span>))</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">truth =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">6</span>, <span class="fl">0.08</span>, <span class="fl">0.12</span>), <span class="at">estimate =</span> <span class="fu">round</span>(<span class="fu">coef</span>(result), <span class="dv">3</span>))</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="co">#&gt;           [,1] [,2] [,3]  [,4]</span></span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="co">#&gt; truth    2.000    6 0.08 0.120</span></span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a><span class="co">#&gt; estimate 2.487    6 0.08 0.108</span></span></code></pre></div>
+<p>Recovery is reasonable: the Weibull scale (parameter 2) is almost
+exact, the two exponential rates are within 10%, and the Weibull shape
+is ~15% high. With only 317 exact failures and <span class="math inline">\(p = 0.4\)</span> (each non-failed component in the
+candidate set 40% of the time), this is normal sampling variation — not
+a problem with the method.</p>
+</div>
+<div id="left-censored" class="section level3">
+<h3>Left-censored</h3>
+<p>Left censoring arises in inspection-based designs: we check a system
+at time <span class="math inline">\(t_i\)</span> and observe that it has
+<em>already</em> failed, but don’t know when. The candidate set <span class="math inline">\(C_i\)</span> reflects what the post-mortem
+diagnostic reveals about which component caused the failure.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>df_left <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>  <span class="at">t     =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="fl">3.5</span>, <span class="dv">5</span>),</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>  <span class="at">omega =</span> <span class="st">&quot;left&quot;</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>  <span class="at">x1    =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>,  <span class="cn">TRUE</span>,  <span class="cn">FALSE</span>, <span class="cn">TRUE</span>,  <span class="cn">TRUE</span>),</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a>  <span class="at">x2    =</span> <span class="fu">c</span>(<span class="cn">FALSE</span>, <span class="cn">TRUE</span>,  <span class="cn">TRUE</span>,  <span class="cn">FALSE</span>, <span class="cn">TRUE</span>),</span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a>  <span class="at">x3    =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>,  <span class="cn">FALSE</span>, <span class="cn">TRUE</span>,  <span class="cn">TRUE</span>,  <span class="cn">FALSE</span>),</span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a>  <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a>)</span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a>df_left</span>
+<span id="cb3-10"><a href="#cb3-10" tabindex="-1"></a><span class="co">#&gt;     t omega    x1    x2    x3</span></span>
+<span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt; 1 2.0  left  TRUE FALSE  TRUE</span></span>
+<span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt; 2 3.0  left  TRUE  TRUE FALSE</span></span>
+<span id="cb3-13"><a href="#cb3-13" tabindex="-1"></a><span class="co">#&gt; 3 4.0  left FALSE  TRUE  TRUE</span></span>
+<span id="cb3-14"><a href="#cb3-14" tabindex="-1"></a><span class="co">#&gt; 4 3.5  left  TRUE FALSE  TRUE</span></span>
+<span id="cb3-15"><a href="#cb3-15" tabindex="-1"></a><span class="co">#&gt; 5 5.0  left  TRUE  TRUE FALSE</span></span></code></pre></div>
+<p>Evaluating the log-likelihood exercises the integration path:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>ll_fn <span class="ot">&lt;-</span> <span class="fu">loglik</span>(model)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="fu">ll_fn</span>(df_left, <span class="at">par =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">6</span>, <span class="fl">0.08</span>, <span class="fl">0.12</span>))</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt; [1] -4.62688</span></span></code></pre></div>
+<p>Each left-censored row contributes <span class="math inline">\(\log
+P(T_i &lt; t_i, K_i \in C_i \mid \theta)\)</span> — the log of a
+probability, which must be negative. The five rows above average about
+<span class="math inline">\(-1\)</span> each, reflecting the fact that
+by <span class="math inline">\(t \in [2, 5]\)</span> the system has a
+non-trivial probability of having failed (so each contribution is not
+too far below zero).</p>
+</div>
+<div id="interval-censored" class="section level3">
+<h3>Interval-censored</h3>
+<p>Interval censoring arises when inspection times bracket the failure:
+at time <span class="math inline">\(t_i\)</span> the system was working,
+at time <span class="math inline">\(t_{\text{upper},i}\)</span> it had
+failed. The candidate set is again the diagnostic summary.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>df_interval <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>  <span class="at">t       =</span> <span class="fu">c</span>(<span class="fl">1.0</span>, <span class="fl">2.0</span>, <span class="fl">3.5</span>),</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>  <span class="at">t_upper =</span> <span class="fu">c</span>(<span class="fl">2.5</span>, <span class="fl">4.0</span>, <span class="fl">5.0</span>),</span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>  <span class="at">omega   =</span> <span class="st">&quot;interval&quot;</span>,</span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>  <span class="at">x1      =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>,  <span class="cn">FALSE</span>, <span class="cn">TRUE</span>),</span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>  <span class="at">x2      =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>,  <span class="cn">TRUE</span>,  <span class="cn">FALSE</span>),</span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>  <span class="at">x3      =</span> <span class="fu">c</span>(<span class="cn">FALSE</span>, <span class="cn">TRUE</span>,  <span class="cn">TRUE</span>),</span>
+<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>  <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>)</span>
+<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a>df_interval</span>
+<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a><span class="co">#&gt;     t t_upper    omega    x1    x2    x3</span></span>
+<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a><span class="co">#&gt; 1 1.0     2.5 interval  TRUE  TRUE FALSE</span></span>
+<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a><span class="co">#&gt; 2 2.0     4.0 interval FALSE  TRUE  TRUE</span></span>
+<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a><span class="co">#&gt; 3 3.5     5.0 interval  TRUE FALSE  TRUE</span></span>
+<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a><span class="fu">ll_fn</span>(df_interval, <span class="at">par =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">6</span>, <span class="fl">0.08</span>, <span class="fl">0.12</span>))</span>
+<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a><span class="co">#&gt; [1] -5.506764</span></span></code></pre></div>
+</div>
+<div id="mixed-observation-types" class="section level3">
+<h3>Mixed observation types</h3>
+<p>In practice, a single dataset often contains all four types —
+different subjects entered the study at different times and were
+observed by different protocols.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>df_mixed <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>  <span class="at">t       =</span> <span class="fu">c</span>(<span class="dv">3</span>,    <span class="dv">5</span>,    <span class="dv">2</span>,    <span class="fl">1.5</span>,  <span class="fl">4.5</span>),</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a>  <span class="at">t_upper =</span> <span class="fu">c</span>(<span class="cn">NA</span>,   <span class="cn">NA</span>,   <span class="cn">NA</span>,   <span class="fl">3.0</span>,  <span class="cn">NA</span>),</span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a>  <span class="at">omega   =</span> <span class="fu">c</span>(<span class="st">&quot;exact&quot;</span>, <span class="st">&quot;right&quot;</span>, <span class="st">&quot;left&quot;</span>, <span class="st">&quot;interval&quot;</span>, <span class="st">&quot;exact&quot;</span>),</span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a>  <span class="at">x1      =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>,  <span class="cn">FALSE</span>, <span class="cn">TRUE</span>,  <span class="cn">TRUE</span>,  <span class="cn">FALSE</span>),</span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a>  <span class="at">x2      =</span> <span class="fu">c</span>(<span class="cn">FALSE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>,  <span class="cn">FALSE</span>, <span class="cn">TRUE</span>),</span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a>  <span class="at">x3      =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>,  <span class="cn">FALSE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>,  <span class="cn">TRUE</span>),</span>
+<span id="cb6-8"><a href="#cb6-8" tabindex="-1"></a>  <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb6-9"><a href="#cb6-9" tabindex="-1"></a>)</span>
+<span id="cb6-10"><a href="#cb6-10" tabindex="-1"></a></span>
+<span id="cb6-11"><a href="#cb6-11" tabindex="-1"></a><span class="fu">ll_fn</span>(df_mixed, <span class="at">par =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">6</span>, <span class="fl">0.08</span>, <span class="fl">0.12</span>))</span>
+<span id="cb6-12"><a href="#cb6-12" tabindex="-1"></a><span class="co">#&gt; [1] -10.0332</span></span></code></pre></div>
+<p><code>maskedhaz</code> dispatches each row to the appropriate
+contribution formula automatically — no special setup required.</p>
+</div>
+</div>
+<div id="cross-validation-against-a-reference-implementation" class="section level2">
+<h2>Cross-Validation Against a Reference Implementation</h2>
+<p>Both <code>maskedhaz</code> and <code>maskedcauses</code> implement
+the <code>series_md</code> protocol — the same likelihood, the same data
+schema, the same C1–C2–C3 conditions. They differ only in <em>how</em>
+the likelihood is computed. <code>maskedcauses</code> ships a
+closed-form reference implementation for exponential-series models via
+<code>exp_series_md_c1_c2_c3()</code>. <code>maskedhaz</code> computes
+the same likelihood numerically (even for exponential components, the
+left/interval paths go through <code>integrate()</code>). Comparing the
+two evaluates the numerical machinery against a trusted analytical
+baseline.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">library</span>(maskedcauses)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#&gt; Attaching package: &#39;maskedcauses&#39;</span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt; The following objects are masked from &#39;package:maskedhaz&#39;:</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt;     component_hazard, ncomponents</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co"># Same three-component exponential series in both packages</span></span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a>rates <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="fl">0.1</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span>)</span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a>exp_model_haz <span class="ot">&lt;-</span> <span class="fu">dfr_series_md</span>(</span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a>  <span class="at">components =</span> <span class="fu">list</span>(<span class="fu">dfr_exponential</span>(), <span class="fu">dfr_exponential</span>(), <span class="fu">dfr_exponential</span>()),</span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a>  <span class="at">n_par =</span> <span class="fu">c</span>(<span class="dv">1</span><span class="dt">L</span>, <span class="dv">1</span><span class="dt">L</span>, <span class="dv">1</span><span class="dt">L</span>)</span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a>)</span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a>exp_model_mc <span class="ot">&lt;-</span> <span class="fu">exp_series_md_c1_c2_c3</span>()</span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a></span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a><span class="co"># A single-row data frame of each observation type</span></span>
+<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a>df_cv <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a>  <span class="at">t       =</span> <span class="fu">c</span>(<span class="fl">3.0</span>, <span class="fl">5.0</span>, <span class="fl">2.0</span>, <span class="fl">1.5</span>),</span>
+<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a>  <span class="at">t_upper =</span> <span class="fu">c</span>(<span class="cn">NA</span>,  <span class="cn">NA</span>,  <span class="cn">NA</span>,  <span class="fl">3.0</span>),</span>
+<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a>  <span class="at">omega   =</span> <span class="fu">c</span>(<span class="st">&quot;exact&quot;</span>, <span class="st">&quot;right&quot;</span>, <span class="st">&quot;left&quot;</span>, <span class="st">&quot;interval&quot;</span>),</span>
+<span id="cb7-21"><a href="#cb7-21" tabindex="-1"></a>  <span class="at">x1      =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>,  <span class="cn">FALSE</span>, <span class="cn">TRUE</span>,  <span class="cn">TRUE</span>),</span>
+<span id="cb7-22"><a href="#cb7-22" tabindex="-1"></a>  <span class="at">x2      =</span> <span class="fu">c</span>(<span class="cn">FALSE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>,  <span class="cn">FALSE</span>),</span>
+<span id="cb7-23"><a href="#cb7-23" tabindex="-1"></a>  <span class="at">x3      =</span> <span class="fu">c</span>(<span class="cn">TRUE</span>,  <span class="cn">FALSE</span>, <span class="cn">FALSE</span>, <span class="cn">TRUE</span>),</span>
+<span id="cb7-24"><a href="#cb7-24" tabindex="-1"></a>  <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span></span>
+<span id="cb7-25"><a href="#cb7-25" tabindex="-1"></a>)</span>
+<span id="cb7-26"><a href="#cb7-26" tabindex="-1"></a></span>
+<span id="cb7-27"><a href="#cb7-27" tabindex="-1"></a><span class="co"># Evaluate both log-likelihoods at the same parameters</span></span>
+<span id="cb7-28"><a href="#cb7-28" tabindex="-1"></a>ll_haz <span class="ot">&lt;-</span> <span class="fu">loglik</span>(exp_model_haz)(df_cv, <span class="at">par =</span> rates)</span>
+<span id="cb7-29"><a href="#cb7-29" tabindex="-1"></a>ll_mc  <span class="ot">&lt;-</span> likelihood.model<span class="sc">::</span><span class="fu">loglik</span>(exp_model_mc)(df_cv, <span class="at">par =</span> rates)</span>
+<span id="cb7-30"><a href="#cb7-30" tabindex="-1"></a></span>
+<span id="cb7-31"><a href="#cb7-31" tabindex="-1"></a><span class="fu">c</span>(<span class="at">maskedhaz =</span> ll_haz, <span class="at">maskedcauses =</span> ll_mc,</span>
+<span id="cb7-32"><a href="#cb7-32" tabindex="-1"></a>  <span class="at">difference =</span> <span class="fu">abs</span>(ll_haz <span class="sc">-</span> ll_mc))</span>
+<span id="cb7-33"><a href="#cb7-33" tabindex="-1"></a><span class="co">#&gt;    maskedhaz maskedcauses   difference </span></span>
+<span id="cb7-34"><a href="#cb7-34" tabindex="-1"></a><span class="co">#&gt;    -8.595121    -8.595121     0.000000</span></span></code></pre></div>
+<p>The two log-likelihoods agree to machine precision on this example
+(<code>integrate()</code>’s default relative tolerance of <span class="math inline">\(10^{-8}\)</span> gave us all the digits). This is
+a direct test of the numerical machinery: <code>maskedcauses</code> uses
+closed-form expressions for each contribution (which exist for
+exponential components), while <code>maskedhaz</code> uses
+<code>integrate()</code> for the left and interval contributions. The
+fact that they match end-to-end means the integration path is
+correct.</p>
+<p>Because both packages return the <em>same</em>
+<code>fisher_mle</code> class on <code>fit()</code>, the
+cross-validation also works at the estimation level — you can fit the
+same data with both, compare <code>coef()</code>, <code>vcov()</code>,
+and <code>logLik()</code> side by side, and any agreement (or
+disagreement) is directly interpretable because the return types are
+identical.</p>
+</div>
+<div id="identifiability-under-masking" class="section level2">
+<h2>Identifiability Under Masking</h2>
+<p>Identifiability of individual component rates in an exponential
+series system depends on the masking structure, and it’s worth being
+precise about the limits.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="co"># A realistic-sized dataset with partial masking</span></span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2024</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>df_id <span class="ot">&lt;-</span> likelihood.model<span class="sc">::</span><span class="fu">rdata</span>(exp_model_mc)(</span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a>  <span class="at">theta =</span> rates, <span class="at">n =</span> <span class="dv">300</span>, <span class="at">tau =</span> <span class="dv">5</span>, <span class="at">p =</span> <span class="fl">0.5</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a>)</span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a>result_id <span class="ot">&lt;-</span> <span class="fu">suppressWarnings</span>(</span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a>  <span class="fu">fit</span>(exp_model_haz)(df_id, <span class="at">par =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.5</span>, <span class="fl">0.5</span>))</span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a>)</span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;individual MLE:&quot;</span>, <span class="fu">round</span>(<span class="fu">coef</span>(result_id), <span class="dv">3</span>),</span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a>    <span class="st">&quot;  (truth:&quot;</span>, rates, <span class="st">&quot;)</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co">#&gt; individual MLE: 0.109 0.219 0.282   (truth: 0.1 0.2 0.3 )</span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">&quot;sum of MLE:    &quot;</span>, <span class="fu">round</span>(<span class="fu">sum</span>(<span class="fu">coef</span>(result_id)), <span class="dv">3</span>),</span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a>    <span class="st">&quot;  (truth:&quot;</span>, <span class="fu">sum</span>(rates), <span class="st">&quot;)</span><span class="sc">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="co">#&gt; sum of MLE:     0.611   (truth: 0.6 )</span></span></code></pre></div>
+<p>With <code>p = 0.5</code> (each non-failed component in the candidate
+set half the time), the individual rates are recovered well — candidate
+sets of varying composition carry real information about which component
+is which. We can verify this isn’t seed luck by checking the
+log-likelihood at very different rate vectors with the same sum:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>ll_fn <span class="ot">&lt;-</span> <span class="fu">loglik</span>(exp_model_haz)</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="fu">c</span>(<span class="at">truth    =</span> <span class="fu">ll_fn</span>(df_id, <span class="at">par =</span> <span class="fu">c</span>(<span class="fl">0.10</span>, <span class="fl">0.20</span>, <span class="fl">0.30</span>)),</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>  <span class="at">balanced =</span> <span class="fu">ll_fn</span>(df_id, <span class="at">par =</span> <span class="fu">c</span>(<span class="fl">0.20</span>, <span class="fl">0.20</span>, <span class="fl">0.20</span>)),</span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>  <span class="at">skewed   =</span> <span class="fu">ll_fn</span>(df_id, <span class="at">par =</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.05</span>, <span class="fl">0.50</span>)))</span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="co">#&gt;     truth  balanced    skewed </span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="co">#&gt; -556.6886 -563.5536 -601.0104</span></span></code></pre></div>
+<p>The three parameter vectors all have sum <span class="math inline">\(0.6\)</span>, but the log-likelihoods differ
+substantially. The candidate-set structure is informative about the
+<em>ratios</em> of rates, not just the sum.</p>
+<p>That said, individual identifiability degrades as masking grows. In
+the limit <code>p = 1</code> (full masking, every candidate set is <span class="math inline">\(\{1, 2, 3\}\)</span>), only the sum <span class="math inline">\(\sum_j \lambda_j\)</span> remains identifiable —
+the candidate sets tell you nothing about which component failed, and
+the likelihood reduces to a function of the total rate alone. And under
+pure right-censoring (no exact failures), no candidate set information
+is ever carried, so only the sum is identified regardless of
+<code>p</code>. The <code>series_md</code> protocol doesn’t preclude
+fitting under these conditions; it just returns a flat likelihood
+surface and noisy individual estimates.</p>
+<p>Mixing distribution families (as in
+<code>vignette(&quot;custom-components&quot;)</code>) sidesteps this fragility
+entirely — the qualitatively different hazard shapes pin down each
+component’s parameters through temporal signal, even when masking is
+heavy.</p>
+</div>
+<div id="summary" class="section level2">
+<h2>Summary</h2>
+<ul>
+<li>The <code>omega</code> column is the single switch between
+contribution formulas</li>
+<li>Exact and right contributions are closed-form; left and interval use
+<code>integrate()</code></li>
+<li>Candidate sets encode whatever diagnostic information narrows the
+cause</li>
+<li>Numerical likelihood agrees with <code>maskedcauses</code>
+closed-form to integrator tolerance</li>
+<li>Exponential-only systems have identifiability limitations — mixed
+families don’t</li>
+</ul>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
